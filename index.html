@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zona Master — The Careless Journey</title>
+<style>html,body{margin:0;height:100%;background:#08090c;color:#c8bfa8;font:16px Georgia,serif}
+#attesa{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:.8rem;text-align:center;padding:1rem}
+#attesa b{font:600 .8rem Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#c8a84b}
+#attesa a{color:#e8c870}</style>
+</head>
+<body>
+<div id="attesa"><b>Zona Master</b><span>Apro la Zona Master…</span></div>
+<script>
+/* Il sito della Zona Master.
+   Non ha una copia sua dei file: scarica la pagina del sito della campagna (../careless-journey/) e la apre qui
+   con TCJ_SITO_MASTER = true. Così ogni modifica al sito della campagna vale subito anche qui, senza tenere due copie.
+   - I programmi e i contenuti della Zona Master partono solo qui, e solo con il token del Master (js/master-cache.js).
+   - I dati sono gli stessi di prima: stanno su GitHub (tcj-master, gruppo, aree dei player) e nel browser,
+     che per tutti i siti zzago-dm.github.io è uno solo. Il token già incollato vale anche qui. */
+(function(){
+  var SITO = "../careless-journey/";
+  function errore(t){ document.getElementById("attesa").innerHTML = "<b>Zona Master</b><span>" + t + "</span><a href=\"" + SITO + "\">Vai al sito della campagna</a>"; }
+  fetch(SITO + "index.html?_=" + Date.now().toString(36), { cache: "no-store" })
+    .then(function(r){ if(!r.ok) throw r.status; return r.text(); })
+    .then(function(h){
+      var testa = '<base href="' + new URL(SITO, location.href).href + '">'
+        + '<script>window.TCJ_SITO_MASTER=true;<\/script>';
+      if(h.indexOf("<head>") < 0) throw "pagina";
+      h = h.replace("<head>", "<head>" + testa);
+      /* qui niente animazione d'apertura del sito */
+      h = h.replace('window.TCJ_NO_INTRO=L.getItem("tcj-intro")==="0"', 'window.TCJ_NO_INTRO=true');
+      /* <base> manda i link «#sezione» al sito della campagna: qui restano nella pagina */
+      h = h.replace("</body>", '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'#\']");if(!a||e.defaultPrevented)return;e.preventDefault();var id=a.getAttribute("href");if(id.length>1){var t=document.getElementById(id.slice(1));if(t)t.scrollIntoView({behavior:"smooth"});history.replaceState(null,"",location.pathname+location.search+id);}else window.scrollTo({top:0,behavior:"smooth"});},true);'
+        + 'window.addEventListener("load",function(){if(!window.TCJ_MASTER&&typeof openpw==="function")setTimeout(openpw,400);});<\/script></body>');
+      document.open(); document.write(h); document.close();
+    })
+    .catch(function(){ errore("Non riesco a caricare il sito della campagna. Controlla la connessione e ricarica la pagina."); });
+})();
+</script>
+</body>
+</html>
