@@ -2,6 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="64x64" href="icona-64.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icona-512.png">
+<link rel="apple-touch-icon" href="icona-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zona Master — The Careless Journey</title>
 <style>html,body{margin:0;height:100%;background:#08090c;color:#c8bfa8;font:16px Georgia,serif}
@@ -28,6 +31,8 @@
         + '<script>window.TCJ_SITO_MASTER=true;<\/script>';
       if(h.indexOf("<head>") < 0) throw "pagina";
       h = h.replace("<head>", "<head>" + testa);
+      /* icone: quelle della Zona Master (in questo sito), non quelle del sito della campagna */
+      h = h.replace(/href="icona-(\d+)\.png"/g, function(m, n){ return 'href="' + new URL("icona-" + n + ".png", location.href).href + '"'; });
       /* qui niente animazione d'apertura del sito */
       h = h.replace('window.TCJ_NO_INTRO=L.getItem("tcj-intro")==="0"', 'window.TCJ_NO_INTRO=true');
       /* <base> manda i link «#sezione» al sito della campagna: qui restano nella pagina */
